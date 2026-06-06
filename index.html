@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вопрос</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    font-family:Arial, sans-serif;
+    background:#f5f5f5;
+}
+
+h1{
+    margin-bottom:50px;
+}
+
+.buttons{
+    position:relative;
+    width:400px;
+    height:200px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+#yes{
+    background:#28a745;
+    position:absolute;
+    left:100px;
+    top:50px;
+}
+
+#no{
+    background:#dc3545;
+    position:absolute;
+    left:250px;
+    top:100px;
+}
+</style>
+</head>
+<body>
+
+<h1>Асель, дашь денег? 🥺</h1>
+
+<div class="buttons">
+    <button id="yes">Да</button>
+    <button id="no">Нет</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", () => {
+    const maxX = window.innerWidth - noBtn.offsetWidth;
+    const maxY = window.innerHeight - noBtn.offsetHeight;
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+});
+
+document.getElementById("yes").addEventListener("click", () => {
+    alert("Спасибо 😄");
+});
+</script>
+
+</body>
+</html>
